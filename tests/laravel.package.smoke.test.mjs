@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
+import { basename, join } from 'node:path';
+import { tmpdir } from 'node:os';
+import { test } from 'node:test';
+import { runOwned } from './nuxt.process.mjs';
+import { directories, environment, start } from './laravel.runtime.mjs';
+import { verify } from './laravel.assertions.mjs';
+const root = new URL('../', import.meta.url);
+
+test('Laravel Composer actual archive fresh dist consumer, provider discovery and native HTTP', { timeout: 240000 }, async t => {
+  const temporary = await mkdtemp(join(tmpdir(), 'ddg-laravel-package-')), cleanup = [() => rm(temporary, { recursive: true, force: true })];
+  t.after(async () => { for (const stop of cleanup.reverse()) await stop(); });
+  const env = await environment(temporary), source = join(temporary, 'source'), dist = join(temporary, 'dist'), consumer = join(temporary, 'consumer');
+  await cp(new URL('packages/laravel/', root), source, { recursive: true, filter: path => !['vendor', 'composer.lock'].includes(basename(path)) });
+  await mkdir(dist);
+  await runOwned('composer', ['validate', '--strict'], { cwd: source, env: { ...env, COMPOSER_ROOT_VERSION: '0.1.0-alpha.0' }, signal: t.signal });
+  await runOwned('composer', ['archive', '--format=zip', '--dir=' + dist, '--file=laravel-local'], { cwd: source, env: { ...env, COMPOSER_ROOT_VERSION: '0.1.0-alpha.0' }, signal: t.signal });
+  const archive = join(dist, 'laravel-local.zip');
+  const files = (await runOwned('unzip', ['-Z1', archive], { env, signal: t.signal })).stdout.trim().split('\n').filter(x => !x.endsWith('/'));
+  const expected = ['LICENSE', 'README.md', 'composer.json', ...['DocumentRegistration', 'MarkdownDocument', 'MarkdownServiceProvider', 'Negotiation', 'RegisterDocuments', 'ResponsePolicy'].map(x => 'src/' + x + '.php')];
+  assert.deepEqual(files.sort(), expected.sort());
+  assert.equal((await runOwned('unzip', ['-p', archive, 'LICENSE'], { env, signal: t.signal })).stdout, await readFile(new URL('LICENSE', root), 'utf8'));
+  // Resolve required library graph separately, without any example/test tools or path repository.
+  await runOwned('composer', ['update', '--no-interaction', '--prefer-dist'], { cwd: source, env: { ...env, COMPOSER_ROOT_VERSION: '0.1.0-alpha.0' }, signal: t.signal });
+  const coreAudit = JSON.parse((await runOwned('composer', ['audit', '--no-dev', '--format=json'], { cwd: source, env, signal: t.signal })).stdout); assert.deepEqual(coreAudit.advisories, []);
+  await cp(new URL('examples/laravel/', root), consumer, { recursive: true, filter: path => !['vendor', 'storage', 'cache', 'composer.lock'].includes(basename(path)) && !basename(path).startsWith('.env') });
+  await directories(consumer);
+  const library = JSON.parse(await readFile(join(source, 'composer.json'), 'utf8'));
+  const manifest = JSON.parse(await readFile(join(consumer, 'composer.json'), 'utf8'));
+  manifest.repositories = [{ type: 'package', package: { ...library, version: '0.1.0-alpha.0', dist: { type: 'zip', url: new URL('file://' + archive).href } } }];
+  await writeFile(join(consumer, 'composer.json'), JSON.stringify(manifest, null, 2) + '\n');
+  const independent = await environment(join(temporary, 'independent'));
+  await runOwned('composer', ['install', '--no-interaction', '--prefer-dist'], { cwd: consumer, env: independent, signal: t.signal });
+  await runOwned('composer', ['validate', '--strict'], { cwd: consumer, env: independent, signal: t.signal });
+  const lock = JSON.parse(await readFile(join(consumer, 'composer.lock'), 'utf8')), installed = lock.packages.find(p => p.name === library.name);
+  assert.equal(installed.dist.url, new URL('file://' + archive).href); assert.equal(installed.dist.type, 'zip'); assert.equal(installed.version, '0.1.0-alpha.0'); assert.ok(!JSON.stringify(installed).includes('"type":"path"'));
+  const packages = await readFile(join(consumer, 'bootstrap/cache/packages.php'), 'utf8'); assert.ok(packages.includes('MarkdownServiceProvider'));
+  const reflected = await runOwned('php', ['-r', "require 'vendor/autoload.php'; echo (new ReflectionClass('Dotdotgod\\\\MarkdownRender\\\\Laravel\\\\MarkdownServiceProvider'))->getFileName();"], { cwd: consumer, env: independent, signal: t.signal });
+  assert.equal(await realpath(reflected.stdout), await realpath(join(consumer, 'vendor/dotdotgod/markdown-render-laravel/src/MarkdownServiceProvider.php')));
+  const audit = JSON.parse((await runOwned('composer', ['audit', '--no-dev', '--format=json'], { cwd: consumer, env: independent, signal: t.signal })).stdout); assert.deepEqual(audit.advisories, []);
+  await runOwned('php', ['artisan', 'config:cache'], { cwd: consumer, env: independent, signal: t.signal });
+  await verify(t, await start(t, consumer, independent, 'fpm', cleanup), consumer);
+  await runOwned('php', ['artisan', 'config:clear'], { cwd: consumer, env: independent, signal: t.signal });
+  t.diagnostic('Archive ' + files.length + ' files, SHA256=' + createHash('sha256').update(await readFile(archive)).digest('hex'));
+  t.diagnostic('Independent fresh file-dist Composer consumer discovery/config-cache/FPM full matrix and required graph audit passed. No path/source/workspace fallback; Packagist/split publication deferred.');
+});

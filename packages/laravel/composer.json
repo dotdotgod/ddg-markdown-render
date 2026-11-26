@@ -1,0 +1,15 @@
+{
+  "name": "dotdotgod/markdown-render-laravel",
+  "description": "Unpublished same-URL explicit HTML and Markdown negotiation for Laravel.",
+  "type": "library",
+  "license": "Apache-2.0",
+  "require": {
+    "php": ">=8.4.1 <8.5",
+    "laravel/framework": "^13.40",
+    "symfony/http-foundation": "^8.1.11"
+  },
+  "autoload": {"psr-4": {"Dotdotgod\\MarkdownRender\\Laravel\\": "src/"}},
+  "extra": {"laravel": {"providers": ["Dotdotgod\\MarkdownRender\\Laravel\\MarkdownServiceProvider"]}},
+  "archive": {"exclude": ["/*", "!/src", "!/src/**", "!/composer.json", "!/README.md", "!/LICENSE"]},
+  "config": {"allow-plugins": {}}
+}
