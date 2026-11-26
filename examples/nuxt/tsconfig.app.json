@@ -1,0 +1,5 @@
+{
+  "extends": "./.nuxt/tsconfig.app.json",
+  "compilerOptions": { "strict": true, "skipLibCheck": true, "noEmit": true },
+  "include": [".nuxt/nuxt.d.ts", "app/**/*.ts", "app/**/*.vue", "server/types.d.ts"]
+}
