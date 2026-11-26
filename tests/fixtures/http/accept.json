@@ -1,0 +1,230 @@
+[
+  {
+    "name": "missing Accept",
+    "accept": null,
+    "hasMarkdown": true,
+    "expected": "html"
+  },
+  {
+    "name": "wildcard",
+    "accept": "*/*",
+    "hasMarkdown": true,
+    "expected": "html"
+  },
+  {
+    "name": "text wildcard",
+    "accept": "text/*",
+    "hasMarkdown": true,
+    "expected": "html"
+  },
+  {
+    "name": "Markdown only",
+    "accept": "text/markdown",
+    "hasMarkdown": true,
+    "expected": "markdown"
+  },
+  {
+    "name": "case insensitive",
+    "accept": "TEXT/MARKDOWN",
+    "hasMarkdown": true,
+    "expected": "markdown"
+  },
+  {
+    "name": "HTML only",
+    "accept": "text/html",
+    "hasMarkdown": true,
+    "expected": "html"
+  },
+  {
+    "name": "equal quality",
+    "accept": "text/markdown, text/html",
+    "hasMarkdown": true,
+    "expected": "html"
+  },
+  {
+    "name": "quality wins",
+    "accept": "text/html;q=0.2, text/markdown;q=0.8",
+    "hasMarkdown": true,
+    "expected": "markdown"
+  },
+  {
+    "name": "exact exclusion wins",
+    "accept": "text/markdown;q=0, text/*;q=0.5",
+    "hasMarkdown": true,
+    "expected": "html"
+  },
+  {
+    "name": "specificity overrides wildcard",
+    "accept": "text/html;q=0.1, text/*;q=0.9",
+    "hasMarkdown": true,
+    "expected": "markdown"
+  },
+  {
+    "name": "both excluded",
+    "accept": "text/*;q=0, */*;q=1",
+    "hasMarkdown": true,
+    "expected": 406
+  },
+  {
+    "name": "unsupported",
+    "accept": "application/json",
+    "hasMarkdown": true,
+    "expected": 406
+  },
+  {
+    "name": "HTML excluded",
+    "accept": "text/html;q=0, text/markdown;q=0.5",
+    "hasMarkdown": true,
+    "expected": "markdown"
+  },
+  {
+    "name": "Markdown view absent",
+    "accept": "text/markdown",
+    "hasMarkdown": false,
+    "expected": 406
+  },
+  {
+    "name": "HTML fallback when acceptable",
+    "accept": "text/markdown, text/html;q=0.5",
+    "hasMarkdown": false,
+    "expected": "html"
+  },
+  {
+    "name": "charset parameter",
+    "accept": "text/markdown; charset=\"UTF-8\"",
+    "hasMarkdown": true,
+    "expected": "markdown"
+  },
+  {
+    "name": "unsupported charset",
+    "accept": "text/markdown;charset=iso-8859-1",
+    "hasMarkdown": true,
+    "expected": 406
+  },
+  {
+    "name": "unknown media parameter",
+    "accept": "text/markdown;variant=brief",
+    "hasMarkdown": true,
+    "expected": 406
+  },
+  {
+    "name": "parameter specificity",
+    "accept": "text/markdown;charset=utf-8;q=0, text/markdown;q=1, text/html;q=0.1",
+    "hasMarkdown": true,
+    "expected": "html"
+  },
+  {
+    "name": "quoted comma extension",
+    "accept": "text/markdown;q=1;note=\"a,b;c\"",
+    "hasMarkdown": true,
+    "expected": "markdown"
+  },
+  {
+    "name": "duplicate ranges highest quality",
+    "accept": "text/markdown;q=0.1, text/markdown;q=0.9, text/html;q=0.5",
+    "hasMarkdown": true,
+    "expected": "markdown"
+  },
+  {
+    "name": "empty list members ignored",
+    "accept": ", text/markdown,",
+    "hasMarkdown": true,
+    "expected": "markdown"
+  },
+  {
+    "name": "empty header",
+    "accept": "",
+    "hasMarkdown": true,
+    "expected": "html"
+  },
+  {
+    "name": "OWS-only header",
+    "accept": " \t ",
+    "hasMarkdown": true,
+    "expected": "html"
+  },
+  {
+    "name": "empty HTML-only header",
+    "accept": "",
+    "hasMarkdown": false,
+    "expected": "html"
+  },
+  {
+    "name": "OWS-only HTML-only header",
+    "accept": " \t ",
+    "hasMarkdown": false,
+    "expected": "html"
+  },
+  {
+    "name": "OWS comma-only list",
+    "accept": " , \t, ",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "empty list",
+    "accept": ",,",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "missing slash",
+    "accept": "markdown",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "invalid wildcard",
+    "accept": "*/markdown",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "invalid quality",
+    "accept": "text/markdown;q=no",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "quality above one",
+    "accept": "text/markdown;q=1.1",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "negative quality",
+    "accept": "text/markdown;q=-1",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "too much precision",
+    "accept": "text/markdown;q=0.1234",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "leading dot rejected",
+    "accept": "text/markdown;q=.8",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "duplicate q",
+    "accept": "text/markdown;q=0.2;q=0.8",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "unclosed quote",
+    "accept": "text/markdown;note=\"oops",
+    "hasMarkdown": true,
+    "expected": 400
+  },
+  {
+    "name": "one malformed member rejects all",
+    "accept": "text/html, broken",
+    "hasMarkdown": true,
+    "expected": 400
+  }
+]
