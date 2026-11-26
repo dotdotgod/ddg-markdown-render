@@ -1,0 +1,18 @@
+{
+  "name": "@ddg-markdown-render/example-reader",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node server.mjs"
+  },
+  "dependencies": {
+    "@dotdotgod/markdown-reader": "workspace:*",
+    "@dotdotgod/markdown-render-next": "workspace:*"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Markdown Reader (local)",
+  "version": "0.0.0",
+  "minimum_chrome_version": "127",
+  "description": "Read an explicit Markdown view of the current page.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Read Markdown"
+  }
+}
