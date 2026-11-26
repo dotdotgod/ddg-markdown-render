@@ -1,0 +1,35 @@
+{
+  "name": "@dotdotgod/markdown-render-astro",
+  "version": "0.1.0-alpha.0",
+  "description": "Experimental same-URL HTML/Markdown negotiation for Astro.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4 <23"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "alpha",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm run build"
+  },
+  "peerDependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "astro": "7.4.13"
+  }
+}

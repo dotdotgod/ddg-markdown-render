@@ -1,0 +1,7 @@
+---
+import { loadAccount } from '../lib/content';
+Astro.locals.html++;
+const data = loadAccount(Astro);
+if (data instanceof Response) return data;
+---
+<html lang="en"><head><title>{data.title}</title></head><body><h1>{data.title}</h1><p>{data.description}</p></body></html>

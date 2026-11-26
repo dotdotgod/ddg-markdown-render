@@ -1,0 +1,25 @@
+{
+  "name": "@ddg-markdown-render/example-astro-cloudflare",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.23.4 <23"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "7.4.13",
+    "@dotdotgod/markdown-render-astro": "workspace:*",
+    "@astrojs/cloudflare": "14.4.9",
+    "wrangler": "4.168.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "5.9.3"
+  }
+}

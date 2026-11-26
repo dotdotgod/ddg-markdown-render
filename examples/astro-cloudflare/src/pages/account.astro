@@ -1,0 +1,10 @@
+---
+import { loadAccount } from '../lib/content';
+import { authorizeView } from '../lib/auth';
+Astro.locals.html++;
+const access = authorizeView(Astro);
+if (access instanceof Response) return access;
+const data = loadAccount(Astro);
+if (data instanceof Response) return data;
+---
+<html lang="en"><head><title>{data.title}</title></head><body><h1>{data.title}</h1><p>{data.description}</p></body></html>
