@@ -1,8 +1,13 @@
-# Markdown Reader (local/private)
+# Markdown Reader (experimental alpha)
 
 Framework-independent, temporary reader for the **current** HTTP(S) page.
-Project-authored code is Apache-2.0; parser dependencies retain their own licenses.
-Package identity: `@dotdotgod/markdown-reader`, private `0.0.0`; not published.
+`@dotdotgod/markdown-reader@0.1.0-alpha.0` is an experimental npm alpha, not a
+stable release or a browser compatibility or accessibility certification.
+Project-authored code is Apache-2.0; see `THIRD_PARTY_NOTICES.md` for dependency licenses.
+
+```sh
+npm install @dotdotgod/markdown-reader@alpha
+```
 
 ```js
 import { openMarkdownReader } from '@dotdotgod/markdown-reader';
@@ -11,8 +16,10 @@ document.querySelector('[data-read-markdown]').addEventListener('click', openMar
 
 The sole public function accepts no URL. It snapshots the current URL, preserving
 query parameters and removing the fragment. Repeated calls focus the existing
-dialog in that document. Bundle this ESM locally (the package `build` command
-produces `dist/index.js`); no CDN or remote executable code is required.
+dialog in that document. Bundle the package-root ESM import with your app;
+TypeScript declarations are included. The tarball also ships a standalone
+browser bundle at `dist/index.js` (a file, not a package export). No CDN or
+remote executable code is required.
 
 ## Request and lifecycle
 
@@ -59,9 +66,17 @@ There are no separate line/image count caps, telemetry or persistent body storag
 
 Native dialog in Shadow DOM provides modal behavior and internal fixed CSS.
 Chrome/Edge 127+ extension support and Safari 15.4+ site support are tentative
-compatibility targets, not verified minimum-runtime claims. Mobile runtime,
-keyboard/AT focus trapping/restoration, actual authenticated requests and CSP/
-Trusted Types behavior require the parent's real-browser V1 verification.
+compatibility targets, not verified minimum-runtime claims.
+
+**V1 manual verification is incomplete.** A limited desktop Chromium fixture
+check is not real-browser compatibility coverage. Installed Chrome/Edge
+extension behavior (including session cookies and restricted pages), strict
+CSP/Trusted Types and host-dialog interactions across supported browsers, and
+real-device mobile Safari/Chrome behavior (including gestures, zoom, rotation
+and responsiveness) remain unverified. Manual keyboard and assistive technology
+(AT), including screen reader announcements and focus trapping/restoration,
+also remain unverified. Automated checks and mobile viewport emulation do not
+close these gates.
 
 CSP may block inline stylesheet, images or network access. No nonce, policy bypass
 or CSP relaxation is attempted; weak styling support can make the dialog unusable.

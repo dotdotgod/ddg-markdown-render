@@ -8,34 +8,28 @@ those tools and undici are not bundled in this library.
 
 ## Status and requirements
 
-The published 0.1.0-alpha.0 pins Astro 7.4.2. The local package pins Astro 7.4.13;
-the private example uses upstream @astrojs/cloudflare 14.4.9 and Wrangler 4.168.0
-without dependency overrides. The local toolchain uses Node.js 22.23.4, pnpm 11.25.0
-and TypeScript 5.9.3. Pure SSG and Cloudflare Pages are not supported.
+Version 0.1.0-alpha.1 pins **Astro 7.4.13**; the private example uses upstream
+@astrojs/cloudflare 14.4.9 and Wrangler 4.168.0 without dependency overrides.
+The local toolchain uses Node.js 22.23.4, pnpm 11.25.0 and TypeScript 5.9.3.
+Pure SSG and Cloudflare Pages are not supported.
 
-**Local-source policy change:** absent, empty or SP/HTAB-only Accept now selects HTML,
-including HTML-only routes. Comma-only lists and nonempty malformed values remain 400;
-host authorization stays first. The enabled HTTP fixture uses that approved expectation;
-local dev/preview each pass38/38 cases. The local runtime's loss of an empty field no
-longer changes representation selection. Actual Cloudflare edge/CDN behavior is unverified.
-
-**Published alpha is unchanged:** 0.1.0-alpha.0's parser still rejects an explicit empty
-value, while the tested local Cloudflare runtime lost it and returned HTML. The historical
-mismatch remains part of that release's record; no publication or version bump occurred.
+Missing, empty or SP/HTAB-only Accept selects HTML, including HTML-only routes.
+Comma-only lists and nonempty malformed values still return 400; host authorization
+stays first. The unchanged 0.1.0-alpha.0 artifact pins Astro 7.4.2 and its parser
+rejects an explicitly empty Accept. In 0.1.0-alpha.1, dropping an empty header no
+longer changes negotiation. This does not verify deployed Cloudflare edge/CDN behavior.
 
 All negotiated responses use `Cache-Control: private, no-store`,
 `CDN-Cache-Control: no-store` and `Cloudflare-CDN-Cache-Control: no-store`.
 Deployment/cache rules must honor them. Vary alone does not certify CDN cache
-isolation. No dependency patches or external proxy are used. The HTML default is an
-explicit user-approved local contract change, not a claim that the published alpha changed.
+isolation. No dependency patches or external proxy are used.
 
 ## Minimal wiring
 
-Install the existing experimental alpha in an Astro server-rendered application
-(the new local empty-Accept policy is not in that published artifact):
+Once this version is available on npm, install it in an Astro server-rendered application:
 
 ```bash
-npm install @dotdotgod/markdown-render-astro@alpha
+npm install @dotdotgod/markdown-render-astro@0.1.0-alpha.1
 ```
 
 Share a loader between the HTML page and an explicit Markdown handler.
@@ -120,7 +114,7 @@ curl -i -H 'Accept: text/markdown' http://localhost:4321/
 - Trusted `vary` field names are validated and copied at construction. The returned
   handler's `vary` metadata is for wrapper composition, not request-driven policy.
   Existing tokens are deduplicated case-insensitively and `*` is retained.
-- In current local source, `negotiate(accept, hasMarkdown?)` returns html, markdown,
+- `negotiate(accept, hasMarkdown?)` returns html, markdown,
   400 or 406. Missing/empty/SP-HTAB-only Accept and equal quality prefer HTML.
   Repeated fields combine; empty list members beside valid ranges are ignored, but
   comma-only/malformed input returns 400. Registered HTML-only views can return 406.
@@ -140,8 +134,10 @@ started cannot be converted to a replacement response.
 
 The common Accept fixtures, one-load/auth ordering, multiple cookies, per-request
 isolation, final headers and GET/HEAD checks are exercised in unit and local
-workerd tests. The tarball works outside the workspace with ESM, declarations and
-a Cloudflare Astro build, without Next/React dependencies.
+workerd tests. The tarball works outside the workspace with ESM and declarations,
+without Next/React dependencies. The smoke test audits the library + Astro
+consumer before adding Cloudflare tools, then audits that graph separately and
+builds the Cloudflare example.
 
 The negotiation/escaping sources are initially copied from the Next package;
 shared fixtures and equivalent expectations guard drift. Keep both copies in

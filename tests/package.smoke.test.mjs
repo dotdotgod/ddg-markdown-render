@@ -28,13 +28,18 @@ test('packed npm package works outside the workspace', { timeout: 120_000 }, asy
   const consumer = join(temporary, 'consumer');
   await mkdir(consumer);
   await writeFile(join(consumer, 'package.json'), '{"private":true,"type":"module"}\n');
-  await exec('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--package-lock=false',
+  await exec('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--package-lock',
     join(temporary, packed.filename), 'next@16.4.6', 'react@19.3.1', 'react-dom@19.3.1', '--registry=https://registry.npmjs.org'], {
     cwd: consumer, signal: t.signal, maxBuffer: 2 * 1024 * 1024,
   });
+  const audit = await exec('npm', ['audit', '--omit=dev', '--json', '--registry=https://registry.npmjs.org'], { cwd: consumer, signal: t.signal });
+  assert.equal(JSON.parse(audit.stdout).metadata.vulnerabilities.total, 0);
+  t.diagnostic('Library + Next.js/React consumer audit: zero known advisories');
   const installed = join(consumer, 'node_modules/@dotdotgod/markdown-render-next');
   const installedManifest = JSON.parse(await readFile(join(installed, 'package.json'), 'utf8'));
   assert.ok(!installedManifest.private);
+  assert.equal(installedManifest.version, manifest.version);
+  assert.deepEqual(installedManifest.repository, manifest.repository);
   assert.equal(installedManifest.license, 'Apache-2.0');
   assert.equal(await readFile(join(installed, 'LICENSE'), 'utf8'), await readFile(new URL('LICENSE', root), 'utf8'));
   await writeFile(join(consumer, 'smoke.mjs'), `
@@ -43,6 +48,7 @@ import { NextRequest } from 'next/server.js';
 import { createMarkdownHandler, escapeMarkdownText, negotiate, varyAccept } from '@dotdotgod/markdown-render-next';
 import { markdownProxy } from '@dotdotgod/markdown-render-next/proxy';
 assert.equal(negotiate('text/markdown'), 'markdown');
+assert.equal(negotiate(''), 'html');
 assert.equal(escapeMarkdownText('# hello'), '\\\\# hello');
 const headers = new Headers({ Vary: 'Origin' });
 varyAccept(headers);
@@ -50,6 +56,9 @@ assert.equal(headers.get('vary'), 'Origin, Accept');
 const request = new NextRequest('https://example.com/?q=ok', { headers: { Accept: 'text/markdown' } });
 const proxy = markdownProxy(request, new URL('https://example.com/markdown-internal/home?q=ok'));
 assert.equal(proxy.headers.get('x-middleware-rewrite'), 'https://example.com/markdown-internal/home?q=ok');
+const html = markdownProxy(new NextRequest('https://example.com/', { headers: { Accept: '' } }), new URL('https://example.com/markdown-internal/home'));
+assert.equal(html.headers.get('x-middleware-next'), '1');
+assert.equal(html.headers.get('cache-control'), 'private, no-store');
 const GET = createMarkdownHandler({ vary: ['X-Language'], load: () => ({ title: 'hello' }), render: data => '# ' + data.title });
 const response = await GET(request, { params: Promise.resolve({}) });
 assert.equal(response.headers.get('content-type'), 'text/markdown; charset=utf-8');

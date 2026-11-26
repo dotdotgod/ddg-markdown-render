@@ -5,9 +5,9 @@ Apache-2.0. ESM and TypeScript declarations are included.
 
 ## Alpha status and requirements
 
-The published 0.1.0-alpha.0 targets **Next.js 16.4.2, React 19.3.1 and Node.js 22**.
-The local working tree pins Next.js 16.4.6; the published bytes and peer are unchanged.
-Other versions, Edge runtime, static export and CDN caching are not verified. APIs may change.
+Version 0.1.0-alpha.1 targets **Next.js 16.4.6, React 19.3.1 and Node.js 22**
+(tested on Node.js 22.23.4). Other versions, Edge runtime, static export and CDN
+caching are not verified. APIs may change.
 
 **Known limitation:** Next.js replaces Proxy Vary on HTML responses. Markdown
 handlers preserve Accept and explicitly declared host fields, but the full
@@ -16,16 +16,12 @@ compliant release. Keep document responses uncached at every cache layer.
 The package enforces private, no-store; deployment rules must not override it.
 Accept: text/markdown alone cannot prevent a cache from returning stored HTML.
 
-The HTML Vary blocker remains unresolved while development moves to a separate
-Astro + Cloudflare Workers adapter. That work does not repair or certify this
-Next.js alpha; its failing contract test and no-store restrictions remain.
-
 ## Install
 
-In an existing Next.js App Router application:
+Once this version is available on npm, install it in an existing Next.js App Router application:
 
 ```bash
-npm install @dotdotgod/markdown-render-next@alpha
+npm install @dotdotgod/markdown-render-next@0.1.0-alpha.1
 ```
 
 No HTML scraping, template engine, identity service or hosted proxy is included.
@@ -146,8 +142,8 @@ No production OAuth provider, trusted Proxy-context bridge or MCP adapter is inc
 
 ## API and behavior
 
-The following is the current local-source contract. Published 0.1.0-alpha.0 bytes
-are unchanged: that release's parser rejects explicitly empty Accept. No new release was made.
+In 0.1.0-alpha.1, an explicitly empty Accept selects HTML. The unchanged
+0.1.0-alpha.0 artifact rejects an explicitly empty Accept.
 
 - negotiate(accept, hasMarkdown?): returns html, markdown, 400 or 406. Missing,
   empty or SP/HTAB-only Accept selects HTML, including HTML-only routes. Equal

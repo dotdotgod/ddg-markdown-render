@@ -28,10 +28,9 @@ test('Astro package imports, types and builds outside the workspace without Next
   const consumer = join(temporary, 'consumer');
   await mkdir(consumer);
   await writeFile(join(consumer, 'package.json'), '{"private":true,"type":"module"}\n');
-  await exec('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--package-lock=false',
+  await exec('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--package-lock',
     process.env.ASTRO_PACKAGE_SOURCE ?? join(temporary, packed.filename), 'astro@7.4.13', 'typescript@5.9.3',
     '--registry=https://registry.npmjs.org'], { cwd: consumer, env, signal: t.signal, maxBuffer: 2 * 1024 * 1024 });
-  await exec('npm', ['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: consumer, env, signal: t.signal });
   const audit = await exec('npm', ['audit', '--omit=dev', '--json', '--registry=https://registry.npmjs.org'], { cwd: consumer, env, signal: t.signal });
   assert.equal(JSON.parse(audit.stdout).metadata.vulnerabilities.total, 0);
   t.diagnostic('Library + Astro peer consumer audit: zero known advisories; no Cloudflare tooling installed');
@@ -41,6 +40,7 @@ test('Astro package imports, types and builds outside the workspace without Next
   assert.ok(!installedManifest.private);
   assert.equal(installedManifest.name, manifest.name);
   assert.equal(installedManifest.version, manifest.version);
+  assert.deepEqual(installedManifest.repository, manifest.repository);
   assert.equal(installedManifest.publishConfig.access, 'public');
   assert.equal(installedManifest.publishConfig.tag, 'alpha');
   assert.equal(installedManifest.license, 'Apache-2.0');
@@ -56,10 +56,10 @@ assert.equal(escapeMarkdownText('# hello'), '\\\\# hello');
 const headers = new Headers({ Vary: 'Origin' }); varyAccept(headers); assert.equal(headers.get('vary'), 'Origin, Accept');
 const handler = createMarkdownHandler({ load: ({ params }) => params.slug, render: data => '# ' + data });
 const middleware = createMarkdownMiddleware({ resolve: () => handler, vary: ['X-Language'] });
-for (const accept of ['text/html', 'text/markdown']) {
+for (const accept of ['text/html', '', 'text/markdown']) {
  const request = new Request('https://example.com/posts/hello', { headers: { Accept: accept } });
  const response = await middleware({ request, params: { slug: 'hello' }, url: new URL(request.url), locals: {}, cookies: {} }, () => new Response('<h1>hello</h1>', { headers: { 'Content-Type': 'text/html' } }));
- assert.equal(await response.text(), accept === 'text/html' ? '<h1>hello</h1>' : '# hello');
+ assert.equal(await response.text(), accept === 'text/markdown' ? '# hello' : '<h1>hello</h1>');
  assert.equal(response.headers.get('vary'), 'Accept, X-Language');
  assert.equal(response.headers.get('cache-control'), 'private, no-store');
 }
@@ -80,8 +80,11 @@ void middleware;
   }, include: ['smoke.ts'] }));
   await exec(process.execPath, ['node_modules/typescript/bin/tsc', '-p', 'tsconfig.json'], { cwd: consumer, env, signal: t.signal });
   // Optional host tooling is a separate boundary; do not hide its workspace advisories in the library audit.
-  await exec('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--package-lock=false',
+  await exec('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--package-lock',
     '@astrojs/cloudflare@14.4.9', 'wrangler@4.168.0', '--registry=https://registry.npmjs.org'], { cwd: consumer, env, signal: t.signal, maxBuffer: 2 * 1024 * 1024 });
+  const optionalAudit = await exec('npm', ['audit', '--omit=dev', '--json', '--registry=https://registry.npmjs.org'], { cwd: consumer, env, signal: t.signal });
+  assert.equal(JSON.parse(optionalAudit.stdout).metadata.vulnerabilities.total, 0);
+  t.diagnostic('Separate optional Cloudflare host tooling audit: zero known advisories');
   await exec('npm', ['rebuild', 'esbuild', 'workerd'], { cwd: consumer, env, signal: t.signal, maxBuffer: 2 * 1024 * 1024 });
   await cp(new URL('examples/astro-cloudflare/', root), consumer, {
     recursive: true,

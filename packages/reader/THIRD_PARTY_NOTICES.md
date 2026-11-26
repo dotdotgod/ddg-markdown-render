@@ -132,7 +132,7 @@ agrees to be bound by the terms and conditions of this License
 Agreement.
 
 
-## entities 4.5.0
+## entities 8.1.0
 
 Copyright (c) Felix Böhm
 All rights reserved.
