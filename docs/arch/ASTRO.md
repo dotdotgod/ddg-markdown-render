@@ -7,13 +7,12 @@ Experimental implementation under Apache-2.0. Version 0.1.0-alpha.0 is public;
 Unintended latest-tag removal is blocked by npm E403.
 Normal HTML/Markdown negotiation and local packaging were verified under the earlier policy.
 Current local source defaults empty/SP-HTAB-only Accept to HTML; dev/preview each pass
-all38 shared cases. Published alpha bytes are unchanged and retain the old parser.
+all38 shared cases. The 0.1.0-alpha.1 release includes this default; 0.1.0-alpha.0 retains the old parser.
 See [verification](../test/ASTRO.md) and [release status](../test/ASTRO_RELEASING.md).
 Stable/latest publication and deployment remain outside approval.
 
 Local baseline: Astro 7.4.13, @astrojs/cloudflare 14.4.9, Wrangler 4.168.0,
-Node.js 22.23.4, pnpm 11.25.0, TypeScript 5.9.3. The published alpha still pins
-Astro 7.4.2. No wider compatibility range or actual Cloudflare edge behavior is certified.
+Node.js 22.23.4, pnpm 11.25.0, TypeScript 5.9.3. The 0.1.0-alpha.1 peer is Astro 7.4.13; 0.1.0-alpha.0 pinned 7.4.2. No wider compatibility range or actual Cloudflare edge behavior is certified.
 
 ## Boundaries and dependencies
 

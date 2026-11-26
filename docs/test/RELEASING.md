@@ -1,6 +1,17 @@
 # npm alpha publication
 
-## Scope and status
+## 0.1.0-alpha.1 — 2026-11-26 UTC
+
+The public registry resolves `@dotdotgod/markdown-render-next@alpha` to `0.1.0-alpha.1`. `latest` stayed at `0.1.0-alpha.0`; it was not promoted. After npm accepted the inspected tarball with public access and tag `alpha`, anonymous metadata and a fresh registry download matched the submitted bytes.
+
+- Next 16.4.6 / React 19.3.1; absent, empty and SP/HTAB-only Accept selects HTML.
+- 15 files, 10,275 bytes. SHA-1: `34b436b25475832b7fcf15dfc6cfe2f830869e7b`.
+- Integrity: `sha512-0UFJv/IgG/KyFJLV/sxBUM4hdl26oG/6p+OWxrOq7sgVze7cfG//j5+V9Ys8iyY2tnbZDMSW4XQ+zHbaOx0/Mw==`.
+- Local: 52/52 units; build, types and consumer smoke passed. Dev and production each passed 7/8 HTTP scenarios; HTML still loses required Vary tokens. This alpha requires no-store at every cache layer.
+- Anonymous public `@alpha` install: lockfile version and integrity matched, ESM imports from both exports and TypeScript checks passed, and `npm audit --omit=dev` found zero vulnerabilities.
+- The workspace production audit is **not** clean: the private Nuxt graph retains its moderate minimatch advisory.
+
+## Historical 0.1.0-alpha.0 release record
 
 The user approved public npm publication of @dotdotgod/markdown-render-next.
 Release candidate: 0.1.0-alpha.0, dist-tag alpha, access public, Apache-2.0.

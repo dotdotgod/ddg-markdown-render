@@ -9,7 +9,7 @@ and pnpm 11.25.0. The manifests pin framework versions; no compatibility range
 beyond the tested version is certified. Apache-2.0 covers project-authored work.
 Current local [policy](../spec/HTTP_CONTRACT.md) defaults missing/empty/SP-HTAB-only
 Accept to HTML; comma-only/malformed400 and host-first policy remain. Published
-0.1.0-alpha.0 still contains the old empty-header parser; no new release was made.
+0.1.0-alpha.0 still contains the old empty-header parser; 0.1.0-alpha.1 includes the HTML default.
 
 ## Repository boundaries
 

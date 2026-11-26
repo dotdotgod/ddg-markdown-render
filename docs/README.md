@@ -11,15 +11,14 @@ preserve explicitly declared Vary fields and use private, no-store. The HTML Var
 contract remains blocked by framework header replacement in dev and production.
 The experimental Astro + Cloudflare Workers adapter implements same-URL negotiation.
 Current local source defaults absent/empty/SP-HTAB-only Accept to HTML across all adapters;
-38-fixture policy regressions pass. Published Next/Astro alpha bytes
-are unchanged. Neither old nor new local results certify deployed CDN behavior. Nuxt is private
+38-fixture policy regressions pass. Next/Astro 0.1.0-alpha.1 includes this policy; 0.1.0-alpha.0 retains the earlier parser. Neither old nor new local results certify deployed CDN behavior. Nuxt is private
 and functionally verified locally; minimatch still blocks its required-consumer audit.
 Laravel locked-host and ZIP consumer audits passed after the 2026-11-26 refresh.
 The seven-adapter program completed local implementation and artifact checks only,
 within documented host-composition boundaries. No new public native packages or
 application deployments are certified; existing HTTP/security failures remain enabled.
 
-- [Markdown Reader](arch/READER.md): private local extension/site reading modal; [verification](test/READER.md).
+- [Markdown Reader](arch/READER.md): experimental npm alpha for the extension/site reading modal; [verification](test/READER.md).
 - [Local adapter completion](test/LOCAL_ADAPTERS.md): seven-adapter local evidence and unresolved HTTP/security gates.
 - [HTTP contract](spec/HTTP_CONTRACT.md): negotiation, response and access rules.
 - [Next.js architecture](arch/NEXTJS.md): boundaries, tested baseline and release blocker.

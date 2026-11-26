@@ -1,6 +1,6 @@
 # Markdown Reader
 
-Status: private local implementation; browser compatibility certification incomplete.
+Status: experimental npm alpha; the example apps are private. Browser compatibility certification is incomplete.
 
 ## Boundaries
 

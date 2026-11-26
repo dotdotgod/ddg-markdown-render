@@ -1,6 +1,17 @@
 # Astro npm alpha publication
 
-## Scope and status
+## 0.1.0-alpha.1 — 2026-11-26 UTC
+
+The public registry resolves `@dotdotgod/markdown-render-astro@alpha` to `0.1.0-alpha.1`. `latest` stayed at `0.1.0-alpha.0`; there was no promotion. The earlier attempt to remove `latest` returned E403 (see below). Public metadata and an anonymous download matched the exact inspected tarball submitted to npm.
+
+- Astro 7.4.13 peer; absent, empty and SP/HTAB-only Accept selects HTML.
+- 15 files, 10,999 bytes. SHA-1: `845d078ea7b8e895cb26cc7ff827817d0dc4d5b7`.
+- Integrity: `sha512-ucP3pKVXNQBmS+QC/z/mOv9mxunK9NoP+EKirMFDGU4jaaGgqDnTijtfqgTG7Mw6oLRAhk1kQCpktjVpJEjwkg==`.
+- Local: 47/47 units; dev and preview each passed all 38 HTTP fixtures without skips. Preview initially selected a different ephemeral port; the unchanged suite passed on rerun. No deployment or edge/CDN certification.
+
+- The public `ASTRO_PACKAGE_SOURCE=@dotdotgod/markdown-render-astro@alpha` smoke passed in a clean anonymous environment: ESM, types and Cloudflare build. Library + Astro audited zero vulnerabilities before optional tooling was added; the optional host tooling graph independently audited zero.
+
+## Historical 0.1.0-alpha.0 release record
 
 The user approved @dotdotgod/markdown-render-astro@0.1.0-alpha.0 publication
 with public access and the alpha tag. After distinguishing library dependencies
@@ -140,16 +151,10 @@ runs passed imports/runtime/types/build and audit. Anonymous metadata returned
 npm pack and fresh anonymous npm install succeeded; no universal HTTP endpoint
 consistency claim is made.
 
-## Remaining action: remove unintended latest
+## Follow-up: npm retained latest
 
-An authorized maintainer must resolve npm's E403 through normal interactive
-authentication or npm support, then run:
-
-```bash
-npm dist-tag rm @dotdotgod/markdown-render-astro latest --registry=https://registry.npmjs.org
-npm view @dotdotgod/markdown-render-astro dist-tags --json --registry=https://registry.npmjs.org
-```
-
-Keep alpha pointing to 0.1.0-alpha.0, remove latest and recheck publicly. Do not
-bypass 2FA, change account policy, unpublish/re-publish or claim tag cleanup passed.
+A subsequent `npm dist-tag rm @dotdotgod/markdown-render-astro latest` also
+returned E403: npm forbids deleting the sole `latest` tag. The tag was not
+removed. Do not promote an alpha to `latest` or change account/security policy
+to work around this restriction. Verify the tags read-only after any new release.
 The active release plan remains open only for this administrative verification.

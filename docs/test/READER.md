@@ -22,6 +22,30 @@ pnpm dev:reader
 - Workspace pnpm audit still reports existing unrelated findings; filtered command did not isolate graph.
   The fresh runtime consumer audit must not be described as whole-workspace certification.
 
+## npm alpha consumer verification (2026-11-26 UTC)
+
+The local release tarball passed the fresh-install smoke test: package-root ESM,
+standalone `dist/index.js`, strict NodeNext declarations and zero findings from
+`npm audit --omit=dev`. This result is separate from the public registry check.
+
+**Public install passed at 23:32 UTC**, after earlier metadata and tarball
+404s. Anonymous npm 10.9.9 on Node 22.23.4 (`env -i`, fresh HOME/cache and
+empty npm configs) installed `@dotdotgod/markdown-reader@alpha` as
+`0.1.0-alpha.0`. Both `alpha` and `latest` pointed to that prerelease;
+reading those tags does not imply stable promotion. The registry tarball
+matched the staged artifact byte for byte: 76,727 bytes, SHA-1
+`4d9e41445522f3c7ae07a13ee6dbea45a7953068`. The downloaded bytes, registry
+metadata and consumer lock agreed on SHA-512 SRI:
+
+```text
+sha512-Y1CaYKJ4LefAh8xXjAbgnq9lD9EvUPQAI8lJQKd5nQkn+57bTQZnIw91VFWJCKeV6oajXN6Le7e5l3AfnOPqeA==
+```
+
+The public consumer passed package-root ESM, standalone `dist/index.js`
+import outside its dependency tree, and strict NodeNext declaration checks
+with TypeScript 5.9.3. `npm audit --omit=dev` reported zero vulnerabilities
+for this consumer only. Neither a registry result nor a local smoke test closes V1.
+
 ## Browser evidence (2026-11-14)
 
 Agent-browser isolated Chromium session, local Node fixture, desktop and 390px viewport:

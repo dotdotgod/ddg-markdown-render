@@ -7,9 +7,8 @@ data rather than HTML scraping.
 
 ## Status and scope
 
-Next.js and Astro have experimental npm alpha releases. The recorded 2026-10-25
-Next metadata check returned 200, with alpha and latest both pointing to
-0.1.0-alpha.0; this is not stable/latest approval or a public-install verification.
+The experimental npm releases are Next and Astro `0.1.0-alpha.1` and
+[Markdown Reader](docs/test/READER.md) `0.1.0-alpha.0`. Select `@alpha` or the exact version, not `latest`.
 See the [release guide](docs/test/RELEASING.md). The seven additional adapters have
 local implementation and independent artifact-consumer checks, not public releases.
 See the [local completion and remaining gates](docs/test/LOCAL_ADAPTERS.md).
@@ -21,10 +20,8 @@ See the [blocker and integration design](docs/arch/NEXTJS.md). Stable/latest
 publication and deployments still require separate approval.
 
 - Next.js App Router and an experimental Astro + Cloudflare Workers adapter are
-  implemented. Astro 0.1.0-alpha.0 is public and @alpha consumer installation
-  is verified, including a clean library-plus-Astro audit. An unintended latest tag
-  also points to the alpha; removal is blocked by npm E403 and remains pending.
-  Published alpha retains the old empty-header parser. Current local source defaults
+  implemented. The older Astro 0.1.0-alpha.0 retains the old empty-header parser.
+  Astro 0.1.0-alpha.1 targets Astro 7.4.13 and defaults
   empty/SP-HTAB-only Accept to HTML; local dev/preview each pass all38 fixtures.
   The local example uses updated upstream Cloudflare tools; its separate consumer audit
   passed. This is not edge/CDN certification.
@@ -65,7 +62,7 @@ publication and deployments still require separate approval.
   JS adapters were rechecked on 22.23.4. See framework guides for pinned native toolchains.
 - In current local source, absent/empty/SP-HTAB-only Accept selects HTML. Comma-only
   lists and other malformed input return 400; no acceptable representation returns 406.
-  Host authorization still runs first. Published Next/Astro alpha bytes are unchanged.
+  Host authorization still runs first. The older Next/Astro 0.1.0-alpha.0 bytes are unchanged.
   See the [HTTP contract](docs/spec/HTTP_CONTRACT.md).
   Other proposed package names are not reserved.
 
@@ -92,7 +89,7 @@ pnpm test:nuxt:integration and pnpm test:nuxt:package. The last command checks b
 
 - [Next.js library](packages/next/README.md): negotiation, response and Proxy helpers.
 - [Next.js example](examples/next/README.md): explicit views, shared loaders and host-policy examples.
-- [Astro library](packages/astro/README.md): explicit views; local HTML-default policy differs from the unchanged published alpha.
+- [Astro library](packages/astro/README.md): explicit views; 0.1.0-alpha.1 includes the HTML default.
 - [Astro Workers example](examples/astro-cloudflare/README.md): on-demand host policy and local workerd.
 - [Axum library](packages/axum/README.md): explicit generic views and native response policy.
 - [Axum example](examples/axum/README.md): authorized extractors and shared safe HTML/Markdown data.
