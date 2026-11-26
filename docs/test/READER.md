@@ -1,0 +1,46 @@
+# Reader verification
+
+Use Node >=22.23.4 <23 and pnpm11.25.0.
+
+```sh
+pnpm build:reader
+pnpm build:reader:extension
+pnpm test:reader
+pnpm typecheck:reader
+pnpm test:reader:package
+pnpm dev:reader
+```
+
+## Automated evidence
+
+- Core: streamed byte/UTF8/status/MIME bounds; token/node/depth rejection; inert HTML/unsafe URLs,
+  safe relative resources/referrer policies, GFM and local fragments, stale request cleanup.
+- Extension: minimal manifest; top-frame action behavior; generic error popup and focus changes;
+  actual built IIFE twice creates one host/request; close then reinjection opens again.
+- Fresh consumer: bundled ESM imports outside workspace; exact selected runtime graph npm audit clean.
+- Typecheck currently checks core public declarations and extension checkJs, not all core JS inference.
+- Workspace pnpm audit still reports existing unrelated findings; filtered command did not isolate graph.
+  The fresh runtime consumer audit must not be described as whole-workspace certification.
+
+## Browser evidence (2026-11-14)
+
+Agent-browser isolated Chromium session, local Node fixture, desktop and 390px viewport:
+normal Markdown/table/tasks/code display, close/reopen, login denial and existing HttpOnly session
+success, oversize error observed. Mobile viewport emulation is not a mobile device test.
+Initial axe scan found duplicate main and non-keyboard-scrollable code; these were fixed.
+Follow-up scan had zero violations but manual-review items (code region semantics and occluded
+checkbox contrast). Code region received an explicit role and regression. AT remains unverified.
+Screenshots are temporary `/tmp/ddg-reader-*.png`, not durable release proof.
+
+## Remaining required scenarios
+
+Actual installed Chrome/Edge extension: toolbar/permissions/cookies/CSP/reinjection/restricted pages.
+Actual mobile Safari/Chrome: gesture/rotation/safe-area/zoom, parser+DOM responsiveness.
+Human keyboard/AT: name/status, trap/restore focus, code/table scroll, background inertness.
+Strict CSP/Trusted Types and host dialog interactions; current stable and candidate minimum versions.
+External-image network/referrer observation and slow-request/SPA navigation in browser.
+
+Do not certify these from VM/linkedom units or screenshots. Record version, steps, result and
+sanitized evidence, use isolated profiles/accounts, and remove only task-owned servers/profiles.
+The active implementation plan remains open until required verification is complete or scope is
+explicitly adjusted. No automated E2E suite was added; real scenarios remain required.
