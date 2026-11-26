@@ -1,0 +1,20 @@
+import { cp, mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { basename, join } from 'node:path';
+import { test } from 'node:test';
+import { runOwned } from './nuxt.process.mjs';
+import { environment, start } from './aspnetcore.runtime.mjs';
+const root = new URL('../', import.meta.url);
+import { verifyHost } from './aspnetcore.assertions.mjs';
+for (const configuration of ['Debug', 'Release']) test('real ASP.NET MVC + Razor Pages ' + configuration, { timeout: 180000 }, async t => {
+  const temporary = await mkdtemp(join(tmpdir(), 'ddg-aspnetcore-http-'));
+  const cleanup = [() => rm(temporary, { recursive: true, force: true })];
+  t.after(async () => { for (const stop of cleanup.reverse()) await stop(); });
+  const filter = source => !['bin', 'obj'].includes(basename(source));
+  await cp(new URL('examples/aspnetcore/', root), join(temporary, 'examples/aspnetcore'), { recursive: true, filter });
+  await cp(new URL('packages/aspnetcore/', root), join(temporary, 'packages/aspnetcore'), { recursive: true, filter });
+  const env = await environment(temporary), cwd = join(temporary, 'examples/aspnetcore');
+  await runOwned('dotnet', ['restore'], { cwd, env, signal: t.signal });
+  await runOwned('dotnet', ['build', '--no-restore', '-c', configuration, '-p:UseSharedCompilation=false'], { cwd, env, signal: t.signal });
+  await verifyHost(t, await start(t, cwd, configuration, env, cleanup));
+});

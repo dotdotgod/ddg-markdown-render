@@ -1,0 +1,5 @@
+@page "/pages/{slug?}"
+@model Example.Pages.DocumentsModel
+@inject Example.Counts Counts
+@{ Counts.Html++; if (Model.Data!.RenderThrows) throw new InvalidOperationException("SECRET Razor renderer"); }
+<h1>@Model.Data!.Title</h1><p>Query: @Model.Data.Query</p>

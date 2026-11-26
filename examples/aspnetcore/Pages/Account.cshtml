@@ -1,0 +1,5 @@
+@page "/pages/account"
+@model Example.Pages.AccountModel
+@inject Example.Counts Counts
+@{ Counts.Html++; }
+<h1>@Model.Data!.Title</h1>

@@ -1,0 +1,4 @@
+@model Example.PageData
+@inject Example.Counts Counts
+@{ Counts.Html++; if (Model.RenderThrows) throw new InvalidOperationException("SECRET Razor renderer"); }
+<h1>@Model.Title</h1><p>Query: @Model.Query</p>
