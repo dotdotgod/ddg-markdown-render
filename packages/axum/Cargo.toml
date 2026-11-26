@@ -1,0 +1,19 @@
+[package]
+name = "ddg-markdown-render-axum"
+version = "0.1.0-alpha.0"
+edition = "2024"
+rust-version = "1.99.1"
+license = "Apache-2.0"
+description = "Unpublished explicit same-URL HTML/Markdown negotiation for Axum"
+readme = "README.md"
+publish = false
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[dependencies]
+axum = { version = "=0.8.9", default-features = false }
+
+[dev-dependencies]
+http-body = "=1.1.0"
+serde_json = "=1.0.149"
+tokio = { version = "=1.54.1", default-features = false, features = ["macros", "rt", "time", "sync"] }
+tower = { version = "=0.5.3", default-features = false, features = ["util"] }

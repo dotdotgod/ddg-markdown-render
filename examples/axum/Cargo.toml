@@ -1,0 +1,16 @@
+[package]
+name = "ddg-local-axum-example"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99.1"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+ddg-markdown-render-axum = { path = "../../packages/axum", version = "=0.1.0-alpha.0" }
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "tokio", "query"] }
+tokio = { version = "=1.54.1", default-features = false, features = ["macros", "rt", "net", "time", "signal"] }
+futures-util = "=0.3.34"
+
+[dev-dependencies]
+tower = { version = "=0.5.3", default-features = false, features = ["util"] }
