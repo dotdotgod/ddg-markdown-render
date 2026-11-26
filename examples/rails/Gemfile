@@ -1,0 +1,6 @@
+source "https://rubygems.org"
+ruby "3.4.12"
+gem "dotdotgod-markdown-render-rails", path: "../../packages/rails"
+gem "puma", "=8.0.2"
+gem "minitest", "=5.27.0"
+gem "rake", "=13.4.2"
