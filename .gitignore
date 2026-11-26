@@ -1,0 +1,46 @@
+docs/plan
+docs/archive
+.dotdotgod
+node_modules/
+dist/
+.next/
+.next-runtime-*/
+.astro/
+.wrangler/
+.astro-runtime-*/
+.nuxt/
+.output/
+.nuxt-runtime-*/
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Native ASP.NET build outputs
+/packages/aspnetcore/**/bin/
+/packages/aspnetcore/**/obj/
+/examples/aspnetcore/bin/
+/examples/aspnetcore/obj/
+
+# Native Spring Maven outputs
+/packages/spring/target/
+/examples/spring/target/
+
+# Local Laravel dependency/runtime outputs (keep storage/fixture.txt as source)
+/packages/laravel/vendor/
+/examples/laravel/vendor/
+/examples/laravel/bootstrap/cache/
+/examples/laravel/storage/framework/
+/examples/laravel/storage/logs/
+/examples/laravel/storage/stream-runs.log
+
+# Rails local Bundler/runtime/package outputs
+/packages/rails/.bundle/
+/packages/rails/pkg/
+/packages/rails/*.gem
+/examples/rails/.bundle/
+/examples/rails/log/
+/examples/rails/tmp/
+
+# Native Axum Cargo outputs
+/packages/axum/target/
+/examples/axum/target/
